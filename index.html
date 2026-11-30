@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Grand Latka Cookoff</title>
+<meta name="description" content="CTeen Mumbai Chanukah Celebration — Sunday, Dec 6, 2:00 PM at Nariman House, Colaba. Register now.">
+<meta property="og:title" content="The Grand Latka Cookoff · CTeen Mumbai">
+<meta property="og:description" content="Candle making, Fimo dreidels and a latka cookoff. Sunday, Dec 6 · 2:00 PM · Nariman House, Colaba.">
+<meta property="og:image" content="assets/poster.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: poster-style hero on paper, then a two-column sheet (photo + event card | registration form) that stacks on phones. */
+:root {
+  --paper: #F3F1EC;
+  --card: #FFFFFF;
+  --ink: #15232E;
+  --ink-soft: #4A5864;
+  --line: #DCD8CF;
+  --orange: #E8730F;
+  --orange-deep: #C65E06;
+  --cyan: #1BB4EC;
+  --peach: #F7B26E;
+  --ok: #1E8A4C;
+  --err: #C2361B;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.55 var(--body);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+img { max-width: 100%; display: block; }
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 22px 28px; }
+.bh { text-align: right; font-weight: 700; font-size: 15px; color: var(--ink); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(16px, 3vw, 36px);
+  align-items: center;
+  margin-top: 6px;
+}
+.logo {
+  width: clamp(84px, 14vw, 160px);
+  height: auto;
+  aspect-ratio: 378 / 724;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: clamp(13px, 2vw, 22px);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(46px, 9.6vw, 118px)/.92 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+h1 .o { color: var(--orange); display: block; }
+.acts {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 22px 0 0; padding: 0; list-style: none;
+}
+.acts li {
+  font-weight: 700; font-size: 15px;
+  padding: 7px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+/* ---------- Main sheet ---------- */
+main { padding-block: 8px 56px; }
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px;
+  align-items: start;
+}
+.side { display: grid; gap: 18px; position: sticky; top: 20px; }
+/* Shows only the latka photo band of the poster (y 555–1180 of 1402). */
+.photo {
+  border-radius: var(--radius);
+  aspect-ratio: 1122 / 625;
+  max-width: 100%;
+  background: #E9E5DC url("assets/poster.webp") 50% 71.4% / 100% auto no-repeat;
+}
+.details {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px 22px 20px;
+  display: grid; gap: 14px;
+}
+.details .when {
+  font: 400 clamp(26px, 3vw, 36px)/1.05 var(--display);
+  letter-spacing: .5px;
+}
+.details .when span { color: var(--peach); }
+.drow { display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: 15px; }
+.drow dt { color: var(--peach); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; padding-top: 3px; }
+.drow dd { margin: 0; font-weight: 600; }
+.drow a { color: #fff; }
+.details dl { margin: 0; display: grid; gap: 10px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 14px; }
+
+/* ---------- Form ---------- */
+.formcard {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 3.5vw, 36px);
+  box-shadow: 0 24px 48px -32px rgba(21,35,46,.35);
+}
+.formcard h2 {
+  margin: 0;
+  font: 400 clamp(32px, 4.4vw, 44px)/1 var(--display);
+  text-transform: uppercase;
+}
+.formcard .lede { margin: 8px 0 0; color: var(--ink-soft); }
+form { display: grid; gap: 26px; margin-top: 26px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.label { font-weight: 700; font-size: 15px; }
+.req { color: var(--orange-deep); }
+.hint { font-size: 13px; color: var(--ink-soft); margin-top: -3px; }
+input[type=text], input[type=tel], textarea {
+  width: 100%;
+  font: 600 16px/1.4 var(--body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color .15s, background .15s;
+}
+textarea { min-height: 84px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--cyan); background: #fff; }
+.invalid input[type=text], .invalid input[type=tel], .invalid textarea { border-color: var(--err); }
+.errmsg { display: none; color: var(--err); font-size: 13px; font-weight: 700; }
+.invalid .errmsg { display: block; }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+legend { padding: 0; margin-bottom: 10px; font-weight: 700; font-size: 15px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-weight: 700; font-size: 15px;
+  background: #fff;
+  transition: border-color .15s, background .15s, color .15s;
+  cursor: pointer;
+}
+.choice span::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--line); background: #fff; flex: none;
+  transition: inherit;
+}
+.choice input:hover + span { border-color: var(--ink-soft); }
+.choice input:checked + span { border-color: var(--orange); background: #FFF3E7; color: var(--ink); }
+.choice input:checked + span::before { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 3px #fff; }
+.choice input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.invalid .choice span { border-color: #EBB3A6; }
+.choices.stack { flex-direction: column; align-items: stretch; }
+.choices.stack .choice span { width: 100%; border-radius: 12px; }
+.other-text { margin-top: 2px; }
+.price { font-size: 13px; font-weight: 700; color: var(--orange-deep); }
+
+.group-title {
+  font: 400 22px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  display: flex; align-items: center; gap: 12px;
+  margin: 0;
+}
+.group-title::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+
+.submit {
+  appearance: none; border: 0; cursor: pointer;
+  background: var(--orange);
+  color: #fff;
+  font: 400 26px/1 var(--display);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  padding: 18px 24px;
+  border-radius: 12px;
+  width: 100%;
+  box-shadow: 0 6px 0 var(--orange-deep);
+  transition: transform .08s, box-shadow .08s, background .15s;
+}
+.submit:hover { background: #F07E1C; }
+.submit:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--orange-deep); }
+.submit:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.submit[disabled] { opacity: .7; cursor: wait; }
+.formerr { display: none; color: var(--err); font-weight: 700; font-size: 14px; }
+.formerr.show { display: block; }
+.formerr a { color: inherit; }
+.fine { font-size: 12px; color: var(--ink-soft); text-align: center; margin: -10px 0 0; }
+
+/* ---------- Success ---------- */
+.done { text-align: center; padding-block: 18px 6px; display: grid; gap: 14px; justify-items: center; }
+.done .badge {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--orange); color: #fff;
+  display: grid; place-items: center;
+  font: 400 44px/1 var(--display);
+}
+.done h2 { font-size: clamp(36px, 5vw, 52px); }
+.done p { margin: 0; max-width: 40ch; color: var(--ink-soft); }
+.summary {
+  width: 100%; text-align: left;
+  background: var(--paper); border-radius: 12px; padding: 16px 18px;
+  display: grid; gap: 8px; font-size: 14px;
+}
+.summary div { display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+.summary b { color: var(--ink-soft); font-weight: 700; }
+.again {
+  appearance: none; background: none; border: 2px solid var(--ink); color: var(--ink);
+  border-radius: 999px; padding: 10px 20px; font: 700 15px var(--body); cursor: pointer;
+}
+.again:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+footer { border-top: 2px solid var(--orange); }
+footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+
+@media (max-width: 860px) {
+  .sheet { grid-template-columns: 1fr; }
+  /* On narrow screens: event details, then the form, then the photo. */
+  .side { display: contents; }
+  .details { order: 1; }
+  .formcard { order: 2; }
+  .photo { order: 3; }
+}
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: 1fr; }
+  .acts li { font-size: 13px; padding: 6px 12px; }
+  .summary div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bh" lang="he">ב״ה</div>
+    <div class="hero-grid">
+      <img class="logo" src="assets/cteen-logo.svg" alt="CTeen Mumbai" width="378" height="724">
+      <div>
+        <p class="eyebrow">CTeen Chanukah Celebration</p>
+        <h1>The Grand <span class="o">Latka Cookoff</span></h1>
+      </div>
+    </div>
+    <ul class="acts" aria-label="Activities">
+      <li>Candle Making</li>
+      <li>DIY Fimo Dreidels</li>
+      <li>Latka Cookoff</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap sheet">
+    <aside class="side">
+      <div class="photo" role="img" aria-label="A plate of crispy golden latkas with a grater, potatoes and eggs"></div>
+      <div class="details">
+        <div class="when">Sunday · <span>Dec 6</span> · 2:00 PM</div>
+        <dl>
+          <div class="drow"><dt>Where</dt><dd>Nariman House, Colaba · <a href="https://maps.google.com/?q=Nariman+House+Colaba+Mumbai" target="_blank" rel="noopener">Map</a></dd></div>
+          <div class="drow"><dt>Who</dt><dd>CTeen + CTeen Alum</dd></div>
+          <div class="drow"><dt>Rides</dt><dd>Transportation available · ₹200</dd></div>
+          <div class="drow"><dt>Then</dt><dd>Option to volunteer at the Gateway of India</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <section class="formcard" aria-labelledby="formTitle">
+      <div id="formView">
+        <h2 id="formTitle">Save your spot</h2>
+        <p class="lede">Takes about a minute. We'll confirm details on WhatsApp.</p>
+
+        <form id="reg" novalidate>
+          <div class="row2">
+            <div class="field" data-req>
+              <label class="label" for="fName">First name <span class="req">*</span></label>
+              <input type="text" id="fName" name="entry.968906478" autocomplete="given-name">
+              <span class="errmsg">Please enter your first name.</span>
+            </div>
+            <div class="field" data-req>
+              <label class="label" for="fSurname">Surname <span class="req">*</span></label>
+              <input type="text" id="fSurname" name="entry.766165351" autocomplete="family-name">
+              <span class="errmsg">Please enter your surname.</span>
+            </div>
+          </div>
+          <div class="field" data-req data-phone>
+            <label class="label" for="fPhone">Contact number <span class="req">*</span></label>
+            <input type="tel" id="fPhone" name="entry.1092688823" autocomplete="tel" inputmode="tel" placeholder="+91 98xxx xxxxx">
+            <span class="errmsg">Please enter a phone number we can reach you on.</span>
+          </div>
+
+          <h3 class="group-title">Getting there</h3>
+
+          <fieldset class="field" data-radio="entry.2105500052">
+            <legend>Transportation to Nariman House <span class="req">*</span> <span class="price">₹200</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" id="toYes" name="entry.2105500052" value="Yes"><span>Yes, pick me up</span></label>
+              <label class="choice"><input type="radio" id="toNo" name="entry.2105500052" value="No"><span>No, I'll get there</span></label>
+              <label class="choice"><input type="radio" id="toOther" name="entry.2105500052" value="__other_option__"><span>Other</span></label>
+            </div>
+            <input class="other-text" type="text" id="toOtherText" data-other-for="entry.2105500052" placeholder="Tell us more" hidden>
+            <span class="errmsg">Please choose an option.</span>
+          </fieldset>
+
+          <div class="field" id="addrField" hidden>
+            <label class="label" for="fAddr">Pickup address <span class="req">*</span></label>
+            <textarea id="fAddr" autocomplete="street-address" placeholder="Building, street, area"></textarea>
+            <span class="errmsg">Please enter where we should pick you up.</span>
+          </div>
+
+          <fieldset class="field" data-radio="entry.647503570">
+            <legend>Ride from the Gateway to Thane <span class="req">*</span></legend>
+            <div class="hint">Drop-off is at the Thane synagogue.</div>
+            <div class="choices">
+              <label class="choice"><input type="radio" id="thYes" name="entry.647503570" value="Yes"><span>Yes</span></label>
+              <label class="choice"><input type="radio" id="thNo" name="entry.647503570" value="No"><span>No</span></label>
+              <label class="choice"><input type="radio" id="thOther" name="entry.647503570" value="__other_option__"><span>Other</span></label>
+            </div>
+            <input class="other-text" type="text" id="thOtherText" data-other-for="entry.647503570" placeholder="Tell us more" hidden>
+            <span class="errmsg">Please choose an option.</span>
+          </fieldset>
+
+          <h3 class="group-title">Volunteer</h3>
+
+          <fieldset class="field" data-radio="entry.184674821">
+            <legend>Volunteer at the Gateway of India? <span class="req">*</span></legend>
+            <div class="hint">Space is limited.</div>
+            <div class="choices stack">
+              <label class="choice"><input type="radio" id="volYes" name="entry.184674821" value="Yes - I am interested - reach out to me"><span>Yes, I'm interested. Reach out to me</span></label>
+              <label class="choice"><input type="radio" id="volNo" name="entry.184674821" value="No, thanks - Ill just enjoy the party"><span>No thanks, I'll just enjoy the party</span></label>
+              <label class="choice"><input type="radio" id="volOther" name="entry.184674821" value="__other_option__"><span>Other</span></label>
+            </div>
+            <input class="other-text" type="text" id="volOtherText" data-other-for="entry.184674821" placeholder="Tell us more" hidden>
+            <span class="errmsg">Please choose an option.</span>
+          </fieldset>
+
+          <p class="formerr" id="formErr" role="alert"></p>
+          <button class="submit" type="submit" id="submitBtn">Count me in</button>
+          <p class="fine">Your answers go to the CTeen Mumbai team only.</p>
+        </form>
+      </div>
+
+      <div id="doneView" class="done" hidden aria-live="polite">
+        <div class="badge" aria-hidden="true">✓</div>
+        <h2>You're in!</h2>
+        <p id="doneMsg">See you Sunday, Dec 6 at 2:00 PM at Nariman House. Bring your appetite.</p>
+        <div class="summary" id="summary"></div>
+        <button class="again" type="button" id="againBtn">Register someone else</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CTeen Mumbai · Chanukah 2026</span>
+    <span>chanukah.cteen.in</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FORM_ID = "1FAIpQLScT28ZyRCBzNDqVVhHsj-Wy-73iRk4MEDrEd7putQx1BoDF2g";
+  var POST_URL = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
+  var VIEW_URL = "https://docs.google.com/forms/d/e/" + FORM_ID + "/viewform";
+  var ADDR_ENTRY = "entry.2043601503";
+
+  var form = document.getElementById("reg");
+  var addrField = document.getElementById("addrField");
+  var addr = document.getElementById("fAddr");
+  var btn = document.getElementById("submitBtn");
+  var formErr = document.getElementById("formErr");
+
+  function checked(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  // Show "Other" text boxes and the pickup address only when relevant.
+  form.addEventListener("change", function (e) {
+    var name = e.target.name;
+    if (!name) return;
+    var other = form.querySelector('[data-other-for="' + name + '"]');
+    if (other) {
+      other.hidden = checked(name) !== "__other_option__";
+      if (!other.hidden && e.target.value === "__other_option__") other.focus();
+    }
+    if (name === "entry.2105500052") {
+      addrField.hidden = checked(name) !== "Yes";
+    }
+    var fs = e.target.closest(".field");
+    if (fs) fs.classList.remove("invalid");
+  });
+  form.addEventListener("input", function (e) {
+    var f = e.target.closest(".field");
+    if (f) f.classList.remove("invalid");
+  });
+
+  function validate() {
+    var firstBad = null;
+    function bad(el, focusEl) {
+      el.classList.add("invalid");
+      if (!firstBad) firstBad = focusEl || el;
+    }
+    form.querySelectorAll("[data-req]").forEach(function (f) {
+      var input = f.querySelector("input, textarea");
+      var v = input.value.trim();
+      var ok = v.length > 0;
+      if (ok && f.hasAttribute("data-phone")) ok = v.replace(/\D/g, "").length >= 8;
+      if (!ok) bad(f, input);
+    });
+    form.querySelectorAll("[data-radio]").forEach(function (fs) {
+      var name = fs.getAttribute("data-radio");
+      var v = checked(name);
+      if (!v) return bad(fs, fs.querySelector("input"));
+      if (v === "__other_option__") {
+        var t = fs.querySelector(".other-text");
+        if (!t.value.trim()) bad(fs, t);
+      }
+    });
+    if (!addrField.hidden && !addr.value.trim()) bad(addrField, addr);
+    if (firstBad) {
+      firstBad.focus({ preventScroll: true });
+      firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    return true;
+  }
+
+  function collect() {
+    var data = new URLSearchParams();
+    ["entry.968906478", "entry.766165351", "entry.1092688823"].forEach(function (n) {
+      data.append(n, form.querySelector('[name="' + n + '"]').value.trim());
+    });
+    ["entry.2105500052", "entry.647503570", "entry.184674821"].forEach(function (n) {
+      var v = checked(n);
+      data.append(n, v);
+      if (v === "__other_option__") {
+        data.append(n + ".other_option_response", form.querySelector('[data-other-for="' + n + '"]').value.trim());
+      }
+    });
+    data.append(ADDR_ENTRY, addrField.hidden ? "NA" : addr.value.trim());
+    return data;
+  }
+
+  function label(n, data) {
+    var v = data.get(n);
+    return v === "__other_option__" ? data.get(n + ".other_option_response") : v;
+  }
+
+  function showDone(data) {
+    var rows = [
+      ["Name", data.get("entry.968906478") + " " + data.get("entry.766165351")],
+      ["Phone", data.get("entry.1092688823")],
+      ["Ride to Nariman House", label("entry.2105500052", data)],
+      ["Pickup address", data.get(ADDR_ENTRY)],
+      ["Ride to Thane", label("entry.647503570", data)],
+      ["Volunteer", label("entry.184674821", data)]
+    ];
+    var box = document.getElementById("summary");
+    box.textContent = "";
+    rows.forEach(function (r) {
+      if (r[0] === "Pickup address" && r[1] === "NA") return;
+      var d = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = r[0];
+      var s = document.createElement("span"); s.textContent = r[1];
+      d.appendChild(b); d.appendChild(s); box.appendChild(d);
+    });
+    document.getElementById("formView").hidden = true;
+    var done = document.getElementById("doneView");
+    done.hidden = false;
+    done.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    formErr.classList.remove("show");
+    if (!validate()) return;
+    var data = collect();
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    // Google Forms does not return CORS headers, so the response is opaque.
+    // A resolved promise means the request reached Google.
+    fetch(POST_URL, { method: "POST", mode: "no-cors", body: data })
+      .then(function () { showDone(data); })
+      .catch(function () {
+        formErr.innerHTML = 'We couldn’t send your registration. Check your connection and try again, or <a href="' + VIEW_URL + '" target="_blank" rel="noopener">register on the Google Form</a>.';
+        formErr.classList.add("show");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "Count me in";
+      });
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    form.reset();
+    form.querySelectorAll(".other-text").forEach(function (t) { t.hidden = true; });
+    addrField.hidden = true;
+    document.getElementById("doneView").hidden = true;
+    document.getElementById("formView").hidden = false;
+    document.getElementById("fName").focus();
+  });
+})();
+</script>
+</body>
+</html>
