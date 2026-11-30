@@ -249,11 +249,7 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
 
 @media (max-width: 860px) {
   .sheet { grid-template-columns: 1fr; }
-  /* On narrow screens: event details, then the form, then the photo. */
-  .side { display: contents; }
-  .details { order: 1; }
-  .formcard { order: 2; }
-  .photo { order: 3; }
+  .side { position: static; }
 }
 @media (max-width: 560px) {
   .row2 { grid-template-columns: 1fr; }
@@ -283,7 +279,6 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
 <main>
   <div class="wrap sheet">
     <aside class="side">
-      <div class="photo" role="img" aria-label="A plate of crispy golden latkas with a grater, potatoes and eggs"></div>
       <div class="details">
         <div class="when">Sunday · <span>Dec 6</span> · 2:00 PM</div>
         <dl>
