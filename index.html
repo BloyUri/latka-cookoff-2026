@@ -137,7 +137,7 @@ main { padding-block: 8px 56px; }
   text-transform: uppercase;
 }
 .formcard .lede { margin: 8px 0 0; color: var(--ink-soft); }
-form { display: grid; gap: 26px; margin-top: 26px; }
+form { display: grid; gap: 26px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: grid; gap: 7px; min-width: 0; }
 .label { font-weight: 700; font-size: 15px; }
@@ -276,11 +276,6 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
         <h1>The Grand <span class="o">Latka Cookoff</span></h1>
       </div>
     </div>
-    <ul class="acts" aria-label="Activities">
-      <li>Candle Making</li>
-      <li>DIY Fimo Dreidels</li>
-      <li>Latka Cookoff</li>
-    </ul>
   </div>
 </header>
 
@@ -299,11 +294,8 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
       </div>
     </aside>
 
-    <section class="formcard" aria-labelledby="formTitle">
+    <section class="formcard" aria-label="Registration">
       <div id="formView">
-        <h2 id="formTitle">Save your spot</h2>
-        <p class="lede">Takes about a minute. We'll confirm details on WhatsApp.</p>
-
         <form id="reg" novalidate>
           <div class="row2">
             <div class="field" data-req>
@@ -377,7 +369,7 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
       <div id="doneView" class="done" hidden aria-live="polite">
         <div class="badge" aria-hidden="true">✓</div>
         <h2>You're in!</h2>
-        <p id="doneMsg">See you Sunday, Dec 6 at 2:00 PM at Nariman House. Bring your appetite.</p>
+        <p id="doneMsg">See you Sunday, Dec 6 at 2:00 PM.</p>
         <div class="summary" id="summary"></div>
         <button class="again" type="button" id="againBtn">Register someone else</button>
       </div>
