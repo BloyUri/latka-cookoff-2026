@@ -328,10 +328,10 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
             <span class="errmsg">Please choose an option.</span>
           </fieldset>
 
-          <div class="field" id="addrField" hidden>
+          <div class="field" id="addrField">
             <label class="label" for="fAddr">Pickup address <span class="req">*</span></label>
-            <textarea id="fAddr" autocomplete="street-address" placeholder="Building, street, area"></textarea>
-            <span class="errmsg">Please enter where we should pick you up.</span>
+            <textarea id="fAddr" autocomplete="street-address" placeholder="(write NA if not applicable)"></textarea>
+            <span class="errmsg">Please enter a pickup address, or NA if you don't need one.</span>
           </div>
 
           <fieldset class="field" data-radio="entry.647503570">
@@ -411,9 +411,6 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
       other.hidden = checked(name) !== "__other_option__";
       if (!other.hidden && e.target.value === "__other_option__") other.focus();
     }
-    if (name === "entry.2105500052") {
-      addrField.hidden = checked(name) !== "Yes";
-    }
     var fs = e.target.closest(".field");
     if (fs) fs.classList.remove("invalid");
   });
@@ -465,7 +462,7 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
         data.append(n + ".other_option_response", form.querySelector('[data-other-for="' + n + '"]').value.trim());
       }
     });
-    data.append(ADDR_ENTRY, addrField.hidden ? "NA" : addr.value.trim());
+    data.append(ADDR_ENTRY, addr.value.trim());
     return data;
   }
 
@@ -522,7 +519,6 @@ footer .wrap { padding-block: 18px 26px; font-size: 13px; color: var(--ink-soft)
   document.getElementById("againBtn").addEventListener("click", function () {
     form.reset();
     form.querySelectorAll(".other-text").forEach(function (t) { t.hidden = true; });
-    addrField.hidden = true;
     document.getElementById("doneView").hidden = true;
     document.getElementById("formView").hidden = false;
     document.getElementById("fName").focus();
